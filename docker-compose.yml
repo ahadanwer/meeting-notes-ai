@@ -1,0 +1,32 @@
+# Local stack: the API plus an Ollama server, so it runs fully offline.
+# Cloud providers work too: put keys in .env and set NOTES_MODEL=anthropic:claude-sonnet-5-5 etc.
+services:
+  api:
+    build: .
+    image: meeting-notes-ai:local
+    env_file: [{path: .env, required: false}]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    ports: ["8000:8000"]
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama:/root/.ollama]
+    ports: ["11434:11434"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 10
+
+  ollama-init:  # pulls the default local models once
+    image: ollama/ollama:latest
+    depends_on: {ollama: {condition: service_healthy}}
+    environment: {OLLAMA_HOST: "http://ollama:11434"}
+    entrypoint: ["/bin/sh", "-c", "ollama pull llama3.1:8b"]
+
+volumes:
+  ollama:

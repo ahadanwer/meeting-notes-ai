@@ -1,0 +1,11 @@
+Incident review: API outage 14 Nov (45 min)
+Present: Sam (SRE), Aisha (backend), Tom (eng manager)
+
+Timeline: 09:12 deploy of v2.31 went out. 09:15 error rate spiked to 30%. 09:40 rollback started, 09:57 recovered.
+Root cause: new DB migration locked the orders table. Migration was not tested against production-size data.
+Sam: alerts fired after 3 minutes, but paging went to the old rotation. Sam will fix the PagerDuty schedule by Friday.
+Aisha: will add a CI step that runs migrations against an anonymised prod snapshot. Target end of next sprint.
+Tom: we agreed all migrations touching tables over 1M rows need a second reviewer from the data team. Effective immediately.
+Decision: rollbacks no longer need manager approval during an incident.
+Open: should we move to blue/green deploys? Tom to bring a proposal next month.
+Risk: two more large migrations are scheduled this month.

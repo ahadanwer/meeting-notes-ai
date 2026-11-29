@@ -1,0 +1,2 @@
+{"id": "product-sync", "notes_file": "product_sync.txt", "expect": {"owners": ["Priya", "Leo"], "decisions_contain": ["apple pay", "5%"], "actions_contain": ["email"], "min_actions": 3}}
+{"id": "incident-review", "notes_file": "incident_review.txt", "expect": {"owners": ["Sam", "Aisha", "Tom"], "decisions_contain": ["rollback"], "actions_contain": ["pagerduty", "migration"], "min_actions": 3}}

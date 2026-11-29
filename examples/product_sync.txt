@@ -1,0 +1,15 @@
+Weekly product sync - Tue
+Attendees: Priya (PM), Marcus (eng lead), Dana (design), Leo (support)
+
+Priya: checkout redesign - we're 2 weeks behind. Marcus says payment provider sandbox kept timing out.
+Marcus: fixed the timeout thing yesterday, it was our retry config. Should be able to ship to beta next Friday if QA signs off.
+Dana: new mobile mockups done, need Priya to approve by Thursday otherwise eng is blocked.
+Leo: support tickets about "card declined" up 40% this month. Mostly Amex. Not sure if it's us or the provider.
+Marcus: I can pull logs but need someone from the provider on a call. Priya to reach out?
+Priya: ok I'll email them today.
+Decided: we are NOT doing Apple Pay in this release, push to Q1.
+Decided: beta goes to 5% of users first.
+Dana asked if we're doing dark mode for checkout - nobody knew. Park it.
+Leo wants a macro/canned reply for the Amex issue for support agents - Leo will draft, Priya reviews.
+Risk: if provider issue isn't resolved, beta could make declines worse.
+Next sync same time next week.
